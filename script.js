@@ -4,7 +4,7 @@
    ========================================= */
 
 "use strict";
-const CSV_PATH = "data/companies.csv";
+const CSV_PATH = "companies.csv";
 const PAGE_SIZE = 10;
 const MAX_QUERY_LENGTH = 100;
 const FUZZY_THRESHOLD = 0.35;
