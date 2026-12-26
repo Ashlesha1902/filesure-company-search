@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Search registered company information by company name, previous name or registration number.">
+    <title>FileSure | Company Search</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="#" aria-label="FileSure home">
+                <span class="brand-mark" aria-hidden="true">F</span>
+                <span class="brand-name">FileSure<span class="brand-period">.</span></span>
+            </a>
+
+            <div class="header-caption">
+                <span class="header-caption-label">COMPANY INFORMATION</span>
+                <span class="header-caption-title">Company Directory</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <section class="hero" aria-labelledby="page-title">
+            <p class="eyebrow">COMPANY INFORMATION DIRECTORY</p>
+            <h1 id="page-title">Find the right <span>company.</span></h1>
+            <p class="hero-description">
+                Search registered companies by current name, previous name or registration number.
+                Find the information you need with clarity and confidence.
+            </p>
+        </section>
+
+        <section class="search-panel" aria-labelledby="search-heading">
+            <div class="panel-heading">
+                <div>
+                    <p class="section-kicker">COMPANY LOOKUP</p>
+                    <h2 id="search-heading">Search company information</h2>
+                </div>
+                <span class="dataset-note">
+                    <span class="note-dot" aria-hidden="true"></span>
+                    <span id="datasetStatus">Loading company directory</span>
+                </span>
+            </div>
+
+            <label class="field-label" for="searchInput">Company name or registration number</label>
+            <div class="search-control">
+                <span class="search-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false">
+                        <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                        <path d="m16 16 4.5 4.5"></path>
+                    </svg>
+                </span>
+                <input
+                    type="search"
+                    id="searchInput"
+                    name="company-search"
+                    maxlength="100"
+                    placeholder="e.g. company name or CIN..."
+                    autocomplete="off"
+                    spellcheck="false"
+                    aria-describedby="search-help"
+                >
+                <button class="clear-button" id="clearBtn" type="button">Clear</button>
+            </div>
+            <p class="field-help" id="search-help">
+                Search current or previous company names, or enter a company identification number (CIN).
+            </p>
+
+            <div class="filter-divider"></div>
+
+            <div class="filters-header">
+                <div>
+                    <h3>Refine your search</h3>
+                    <p>Use one or both filters to narrow down company records.</p>
+                </div>
+                <button class="reset-filters-button" id="resetFiltersBtn" type="button">Reset filters</button>
+            </div>
+
+            <div class="filter-grid">
+                <div class="filter-group">
+                    <label class="field-label" for="stateFilter">Registered state</label>
+                    <div class="select-wrap">
+                        <select id="stateFilter" name="state" disabled>
+                            <option value="">All states</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label class="field-label" for="statusFilter">Company status</label>
+                    <div class="select-wrap">
+                        <select id="statusFilter" name="status" disabled>
+                            <option value="">All statuses</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="results-section" aria-labelledby="results-heading">
+            <div class="results-header">
+                <div>
+                    <p class="section-kicker">DIRECTORY RESULTS</p>
+                    <h2 id="results-heading">Company results</h2>
+                </div>
+                <p class="result-count" id="resultCount" aria-live="polite" role="status">
+                    Loading company information...
+                </p>
+            </div>
+
+            <div class="results-container" id="resultsContainer" aria-live="polite">
+                <div class="initial-state">
+                    <div class="initial-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false">
+                            <path d="M4 20V7.5L12 3l8 4.5V20"></path>
+                            <path d="M9 20v-5h6v5M8 9h.01M12 9h.01M16 9h.01"></path>
+                        </svg>
+                    </div>
+                    <h3>Loading company records</h3>
+                    <p>Your company directory will be ready shortly.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="trust-note" aria-label="Directory information">
+            <span class="trust-icon" aria-hidden="true">i</span>
+            <p>
+                Information is displayed from the supplied company directory dataset.
+                Verify details against relevant official records before making legal or financial decisions.
+            </p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>
+                <a class="footer-brand" href="#">FileSure<span>.</span></a>
+                <p>Company information, made easier to find.</p>
+            </div>
+            <p class="footer-project">Company Search Project</p>
+        </div>
+    </footer>
+
+    <!-- Libraries are loaded before the application script. -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
+    <script src="script.js"></script>
+</body>
+</html>
